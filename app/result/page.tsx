@@ -106,22 +106,39 @@ function ResultUI({
 
       {/* ======= 1位カード ======= */}
       <div className="max-w-xl mx-auto p-6 bg-white shadow-lg rounded-xl space-y-6">
-        <h2 className="text-2xl font-bold text-center text-blue-600">
-          {meta.catchphrase}
-        </h2>
-
-        <div className="flex justify-center">
+        
+        <div className="relative w-[300px] h-[300px] mx-auto overflow-visible">
           <Image
             src={meta.illustration}
             alt={`${first.name} illustration`}
-            width={240}
-            height={240}
-            className="rounded-xl shadow"
+            width={300}
+            height={300}
+            className="rounded-xl shadow-lg"
           />
-        </div>
 
-        <div className="text-center">
-          <p className="text-xl font-bold text-blue-700">{first.name}</p>
+          {/* キャッチコピー（左上・はみ出し） */}
+          <p className="
+            absolute 
+            -top-6 -left-6 
+            font-black italic 
+            text-black text-4xl 
+            leading-tight 
+            text-outline
+          ">
+            {meta.catchphrase}
+          </p>
+
+          {/* 事務所名（右下・はみ出し） */}
+          <p className="
+            absolute 
+            -bottom-6 -right-6 
+            font-black italic 
+            text-black text-4xl 
+            leading-tight 
+            text-outline
+          ">
+            {meta.Agency}
+          </p>
         </div>
 
         <section className="bg-blue-50 p-4 rounded-lg leading-relaxed text-gray-700">
