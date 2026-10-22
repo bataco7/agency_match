@@ -167,7 +167,7 @@ function ResultUI({
         </section>
 
         <div className="mt-6">
-          <p className="font-semibold mb-2 text-blue-700">代表的なMV</p>
+          {/* <p className="font-semibold mb-2 text-blue-700">代表的なMV</p> */}
           <div className="aspect-video w-full rounded-lg overflow-hidden shadow">
             <iframe
               src={meta.mv}
