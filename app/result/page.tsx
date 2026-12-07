@@ -230,6 +230,7 @@ function ResultUI({
       */}
 
       {/* ======= X共有ボタン汎用 =======*/}
+      <div className="text-center mt-10">
         <button
           onClick={() => {
             const shareUrl = new URL(
@@ -288,7 +289,7 @@ function ResultUI({
       </div>
 
 
-      <div className="text-center mt-10">
+
 
       <div className="text-center mt-6">
         <button
