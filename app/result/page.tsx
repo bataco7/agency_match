@@ -121,7 +121,7 @@ function ResultUI({
             absolute 
             -top-6 -left-6 
             font-black italic 
-            text-black text-4xl 
+            text-black text-3xl 
             leading-tight 
             text-outline
           ">
@@ -136,7 +136,7 @@ function ResultUI({
             whitespace-pre-line
             max-w-[90%]
             font-black italic 
-            text-black text-4xl 
+            text-black text-3xl 
             leading-tight 
             text-outline
           ">
