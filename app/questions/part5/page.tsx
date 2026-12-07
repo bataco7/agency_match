@@ -79,7 +79,7 @@ export default function Part5() {
         </div>
       </div>
 
-      {/* Output ボタン */}
+      {/* Output ボタン 
       <div className="max-w-xl mx-auto mb-6 text-right">
         <button
           onClick={handleOutput}
@@ -88,6 +88,7 @@ export default function Part5() {
           Output（開発用）
         </button>
       </div>
+      */}
 
       <h1 className="text-2xl font-bold text-center mb-6 leading-relaxed text-outline">
         あなたの希望を教えてください
@@ -97,7 +98,7 @@ export default function Part5() {
         {/* Q27 */}
         <div>
           <h2 className="font-semibold mb-3 text-outline">
-            Q27. 予算が増えたら何に使ってほしい？
+            Q27. 予算が増えたら一番何に使ってほしい？
           </h2>
 
           <div className="grid grid-cols-2 gap-4">

@@ -62,7 +62,7 @@ export default function Part2() {
         </div>
       </div>
 
-      {/* Output ボタン */}
+      {/* Output ボタン 
       <div className="max-w-xl mx-auto mb-6 text-right">
         <button
           onClick={handleOutput}
@@ -71,6 +71,7 @@ export default function Part2() {
           Output（開発用）
         </button>
       </div>
+      */}
 
       <h1 className="text-2xl font-bold text-center mb-6 leading-relaxed text-outline">
         アイドルになったらどんな活動をがんばりたいか教えてください
