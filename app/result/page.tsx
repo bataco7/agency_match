@@ -133,6 +133,7 @@ function ResultUI({
             absolute 
             -bottom-6 -right-[-24px] 
             whitespace-norap
+            whitespace-pre-line
             max-w-[90%]
             font-black italic 
             text-black text-4xl 
