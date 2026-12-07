@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "アイドル事務所適性診断",
   description: "私に一番合ってるアイドル事務所ってどこ！？",
   robots: "noindex, nofollow",
+  images: [/ogp.png],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
