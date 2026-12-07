@@ -131,7 +131,7 @@ function ResultUI({
           {/* 事務所名（右下・はみ出し） */}
           <p className="
             absolute 
-            -bottom-6 -right-6 
+            -bottom-6 -right-[-30px] 
             font-black italic 
             text-black text-4xl 
             leading-tight 
