@@ -162,10 +162,10 @@ function ResultUI({
 
           <div className="space-y-1">
             <p>総合マッチ度：{first.totalMatch.toFixed(2)}%</p>
-            <p>Activity：{first.axes.Activity.toFixed(2)}%</p>
-            <p>Aesthetic：{first.axes.Aesthetic.toFixed(2)}%</p>
-            <p>Culture：{first.axes.Culture.toFixed(2)}%</p>
-            <p>Fan：{first.axes.Fan.toFixed(2)}%</p>
+            <p>活動内容：{first.axes.Activity.toFixed(2)}</p>
+            <p>世界観：{first.axes.Aesthetic.toFixed(2)}</p>
+            <p>組織文化：{first.axes.Culture.toFixed(2)}</p>
+            <p>ファンダム：{first.axes.Fan.toFixed(2)}</p>
           </div>
         </section>
 
@@ -198,8 +198,7 @@ function ResultUI({
         </div>
       </div>
 
-      {/* ======= SNS共有ボタン ======= */}
-      <div className="text-center mt-10">
+      {/* ======= SNS共有ボタン汎用 =======
         <button
           onClick={() => {
             const shareUrl = new URL("https://agency-match.lolipop-now.app/result");
@@ -227,7 +226,69 @@ function ResultUI({
         >
           診断結果を共有する
         </button>
+
+      */}
+
+      {/* ======= X共有ボタン汎用 =======*/}
+        <button
+          onClick={() => {
+            const shareUrl = new URL(
+              "https://agency-match.lolipop-now.app/result"
+            );
+
+            shareUrl.searchParams.set("top1", first.name);
+            shareUrl.searchParams.set(
+              "score1",
+              first.totalMatch.toFixed(2)
+            );
+            shareUrl.searchParams.set(
+              "activity1",
+              first.axes.Activity.toFixed(2)
+            );
+            shareUrl.searchParams.set(
+              "aesthetic1",
+              first.axes.Aesthetic.toFixed(2)
+            );
+            shareUrl.searchParams.set(
+              "culture1",
+              first.axes.Culture.toFixed(2)
+            );
+            shareUrl.searchParams.set(
+              "fan1",
+              first.axes.Fan.toFixed(2)
+            );
+
+            shareUrl.searchParams.set("top2", second.name);
+            shareUrl.searchParams.set(
+              "score2",
+              second.totalMatch.toFixed(2)
+            );
+
+            shareUrl.searchParams.set("top3", third.name);
+            shareUrl.searchParams.set(
+              "score3",
+              third.totalMatch.toFixed(2)
+            );
+
+            const text =
+              `私に最も合うアイドル事務所は「${first.name}」でした！\n\n` +
+              `総合マッチ率 ${first.totalMatch.toFixed(1)}%\n\n` +
+              `#アイドル事務所適性診断`;
+
+            const twitterUrl =
+              `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}` +
+              `&url=${encodeURIComponent(shareUrl.toString())}`;
+
+            window.open(twitterUrl, "_blank");
+          }}
+          className="px-4 py-2 bg-black text-white rounded shadow hover:bg-gray-800 transition"
+        >
+          Xでシェアする
+        </button>
       </div>
+
+
+      <div className="text-center mt-10">
 
       <div className="text-center mt-6">
         <button
