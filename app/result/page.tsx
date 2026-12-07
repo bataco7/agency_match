@@ -107,12 +107,12 @@ function ResultUI({
       {/* ======= 1位カード ======= */}
       <div className="max-w-xl mx-auto p-6 bg-white shadow-lg rounded-xl space-y-6">
         
-        <div className="relative w-[300px] h-[300px] mx-auto overflow-visible">
+        <div className="relative w-[250px] h-[250px] mx-auto overflow-visible">
           <Image
             src={meta.illustration}
             alt={`${first.name} illustration`}
-            width={300}
-            height={300}
+            width={250}
+            height={250}
             className="rounded-xl shadow-lg"
           />
 
