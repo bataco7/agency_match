@@ -19,14 +19,24 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://agency-match.lolipop-now.app"),
+
   title: "アイドル事務所適性診断",
   description: "私に一番合ってるアイドル事務所ってどこ！？",
+
   robots: {
     index: false,
     follow: false,
   },
 
   openGraph: {
+    title: "アイドル事務所適性診断",
+    description: "私に一番合ってるアイドル事務所ってどこ！？",
+    images: ["/ogp.png"],
+  },
+
+  twitter: {
+    card: "summary_large_image",
     title: "アイドル事務所適性診断",
     description: "私に一番合ってるアイドル事務所ってどこ！？",
     images: ["/ogp.png"],
