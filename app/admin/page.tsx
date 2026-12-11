@@ -7,12 +7,35 @@ export default function AdminPage() {
   const [stats, setStats] = useState<any>(null);
   const [chartData, setChartData] = useState([]);
   const [weekOffset, setWeekOffset] = useState(0);
+  const [selectedVersion, setSelectedVersion] =  useState("");
+  const [ranking, setRanking] =  useState<any[]>([]);
 
   useEffect(() => {
     fetch("/api/admin/stats")
       .then((r) => r.json())
-      .then(setStats);
+      .then((data) => {
+        setStats(data);
+
+          if (
+            data.versions &&
+            data.versions.length > 0
+          ) {
+            setSelectedVersion(
+              data.versions[0]
+            );
+          }
+      });
   }, []);
+
+  useEffect(() => {
+    if (!selectedVersion) return;
+
+    fetch(
+      `/api/admin/ranking?version=${selectedVersion}`
+    )
+      .then((r) => r.json())
+      .then(setRanking);
+  }, [selectedVersion]);
 
   useEffect(() => {
   fetch(
@@ -96,6 +119,68 @@ export default function AdminPage() {
     <AdminChart data={chartData} />
 
   </div>
+
+  <div className="mt-8 bg-white rounded-xl p-6 shadow">
+
+  <div className="flex justify-between items-center mb-4">
+
+    <h2 className="text-xl font-bold">
+      人気事務所ランキング
+    </h2>
+
+    <select
+      className="border rounded px-3 py-2"
+      value={selectedVersion}
+      onChange={(e) =>
+        setSelectedVersion(
+          e.target.value
+        )
+      }
+    >
+      {stats.versions.map(
+        (version: string) => (
+          <option
+            key={version}
+            value={version}
+          >
+            {version}
+          </option>
+        )
+      )}
+    </select>
+
+  </div>
+
+  <div className="space-y-2">
+
+    {ranking.map(
+      (item, index) => (
+        <div
+          key={item.agency}
+          className="
+            flex
+            justify-between
+            border-b
+            py-2
+          "
+        >
+          <div>
+            {index + 1}位
+            {" "}
+            {item.agency}
+          </div>
+
+          <div>
+            {item.count}件
+          </div>
+
+        </div>
+      )
+    )}
+
+  </div>
+
+</div>
 
     </main>
   );

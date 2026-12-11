@@ -13,16 +13,23 @@ export async function GET(req: NextRequest) {
     query = query.eq("version", version);
   }
 
-  const { data } = await query;
+  const { data, error } = await query;
 
-  const map: Record<string, number> = {};
+  if (error) {
+    return NextResponse.json(
+      { error: error.message },
+      { status: 500 }
+    );
+  }
+
+  const counts: Record<string, number> = {};
 
   data?.forEach((row) => {
-    map[row.top_agency] =
-      (map[row.top_agency] ?? 0) + 1;
+    counts[row.top_agency] =
+      (counts[row.top_agency] || 0) + 1;
   });
 
-  const ranking = Object.entries(map)
+  const ranking = Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 10)
     .map(([agency, count]) => ({
