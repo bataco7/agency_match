@@ -45,5 +45,9 @@ export async function GET(req: NextRequest) {
       count,
     }));
 
-  return NextResponse.json(ranking);
+  return NextResponse.json({
+  version,
+  rowCount: data?.length,
+  test: "dashboard-v2"
+  });
 }
