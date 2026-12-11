@@ -7,7 +7,8 @@ export async function GET(req: NextRequest) {
 
   let query = supabase
     .from("diagnosis_log")
-    .select("top_agency");
+    .select("top_agency")
+    .range(0, 2000);
 
   if (version) {
     query = query.eq("version", version);
