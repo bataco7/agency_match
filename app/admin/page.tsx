@@ -14,10 +14,6 @@ export default function AdminPage() {
       .then(setStats);
   }, []);
 
-  if (!stats) {
-    return <div>Loading...</div>;
-  }
-
   useEffect(() => {
   fetch(
     `/api/admin/chart?weekOffset=${weekOffset}`
@@ -25,6 +21,12 @@ export default function AdminPage() {
     .then((r) => r.json())
     .then(setChartData);
   }, [weekOffset]);
+
+
+  if (!stats) {
+    return <div>Loading...</div>;
+  }
+
 
   return (
     <main className="max-w-6xl mx-auto p-6">
