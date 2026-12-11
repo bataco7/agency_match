@@ -53,7 +53,7 @@ export default function AdminPage() {
           </div>
 
           <div className="text-4xl font-bold">
-            {Math.round(stats.avgDuration)}ms
+            {stats.avgDuration.toFixed(2)}ms
           </div>
         </div>
 
