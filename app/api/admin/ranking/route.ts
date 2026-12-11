@@ -16,6 +16,13 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await query;
 
+  console.log(
+  "version",
+  version,
+  "rows",
+  data?.length
+  );
+
   if (error) {
     return NextResponse.json(
       { error: error.message },
